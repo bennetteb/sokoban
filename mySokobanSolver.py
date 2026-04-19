@@ -41,8 +41,7 @@ def my_team():
     of triplet of the form (student_number, first_name, last_name)
     
     '''
-    return [(11274573, Oscar, Burrell),(10480820, Horea, Pocol), (10795766, 'Bennette', 'Benoy')]
-#    return [ (1234567, 'Ada', 'Lovelace'), (1234568, 'Grace', 'Hopper'), (1234569, 'Eva', 'Tardos') ]
+    return [(11274573, 'Oscar', 'Burrell'), (10480820, 'Horea', 'Pocol'), (10795766, 'Bennette', 'Benoy')]
     
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
