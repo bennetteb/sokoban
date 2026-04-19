@@ -2,6 +2,7 @@ import mySokobanSolver as solver
 from sokoban import Warehouse
 import search as search
 import unittest #test framework
+import time
 
 class testTabooCells(unittest.TestCase):
     
@@ -213,6 +214,55 @@ class testCheckElemActionSeq(unittest.TestCase):
         self.assertEqual(expected_answer, actual_answer, 'Expected output is:\n{}\nhowever the actual output is:\n{}'.format(expected_answer, actual_answer))
         print("test_checkElem_warehouse_easy passed! :)")
 
+class testSolveWeightedSokoban(unittest.TestCase):
+    #check if in a goal state from move 0 (cost is 0)
+    def test_setup_is_goal_state_cost(self):
+        wh = Warehouse()
+        wh.load_warehouse("./testing/solveWeightedSokoban/box.txt")
+        expected_cost = 0
+        actual_steps, actual_cost = solver.solve_weighted_sokoban(wh)
+        self.assertEqual(expected_cost, actual_cost, 'Expected cost is:\n{}\nhowever the actual cost is:\n{}'.format(expected_cost, actual_cost))
+        print(actual_steps)
+        print("test_checkSolveWeighted_setup_is_goal_state_cost passed! :)")
+
+    #check if in a goal state from move 0 (list return is [])
+    def test_setup_is_goal_state_steps(self):
+        wh = Warehouse()
+        wh.load_warehouse("./testing/solveWeightedSokoban/box.txt")
+        expected_steps = []
+        actual_steps, actual_cost = solver.solve_weighted_sokoban(wh)
+        self.assertEqual(expected_steps, actual_steps, 'Expected steps is:\n{}\nhowever the actual steps is:\n{}'.format(actual_steps, actual_steps))
+        print("test_checkSolveWeighted_is_goal_state_steps passed! :)")
+
+    #check output for a simulated solvable warehouse
+    def test_simulate_warehouse(self):
+        wh = Warehouse()
+        wh.load_warehouse("./testing/solveWeightedSokoban/warehouse_8a.txt")
+        expected_cost = 431
+        actual_steps, actual_cost = solver.solve_weighted_sokoban(wh)
+        self.assertEqual(expected_cost, actual_cost, 'Expected cost is:\n{}\nhowever the actual cost is:\n{}'.format(expected_cost, actual_cost))
+        print("test_checkSolveWeighted_simulate_warehouse passed! :)")
+
+    #check output for an impossible warehouse
+    def test_simulate_impossible(self):
+        wh = Warehouse()
+        wh.load_warehouse("./testing/solveWeightedSokoban/warehouse_5n.txt")
+        expected_steps = "Impossible"
+        actual_steps, actual_cost = solver.solve_weighted_sokoban(wh)
+        self.assertEqual(expected_steps, actual_steps, 'Expected cost is:\n{}\nhowever the actual cost is:\n{}'.format(expected_steps, actual_steps))
+        print("test_checkSolveWeighted_simulate_impossible passed! :)")
+
+    #check time
+    def test_simulate_warehouse(self):
+        wh = Warehouse()
+        wh.load_warehouse("./testing/solveWeightedSokoban/warehouse_8a.txt")
+        expected_cost = 431
+        start = time.time()
+        actual_steps, actual_cost = solver.solve_weighted_sokoban(wh)
+        end = time.time()
+        benchmark = end-start
+        self.assertTrue(benchmark <= 60, 'Time went over 60 seconds! Actual time was {}'.format(benchmark))
+        print("test_checkSolveWeighted_simulate_warehouse passed! :)")   
 
 if __name__ == "__main__":
     unittest.main(exit=False)
