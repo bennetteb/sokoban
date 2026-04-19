@@ -7,7 +7,7 @@ class testTabooCells(unittest.TestCase):
     
     def test_output(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/corners.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/corners.txt")
         answer = solver.taboo_cells(wh)
         self.assertTrue((type(answer) is str),'Expected Answer is of type str (for string), however the actual answer is of type \n{}'.format(type(answer)))
         print("test_taboo_output passed! :)")
@@ -15,7 +15,7 @@ class testTabooCells(unittest.TestCase):
     #does it mark out corners correctly (rule 1)
     def test_corners(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/corners.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/corners.txt")
         expected_answer = '####\n#X #\n#XX#\n####'
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -24,7 +24,7 @@ class testTabooCells(unittest.TestCase):
     #does it mark out corridors correctly (rule 2)
     def test_corridors(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/corridors.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/corridors.txt")
         expected_answer = '#####\n#  X#\n#  X#\n#  X#\n#  X#\n#XXX#\n#####'
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -33,7 +33,7 @@ class testTabooCells(unittest.TestCase):
     #does it ignore outside blocks
     def test_outside(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/outside.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/outside.txt")
         expected_answer = '#######\n#  #  #\n#X #  #\n####  #\n#      \n#######'
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -42,7 +42,7 @@ class testTabooCells(unittest.TestCase):
     #shape testing segments
     def test_verticleLine(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/verticleLine.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/verticleLine.txt")
         expected_answer = '###\n# #\n# #\n# #\n#X#\n###'
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -50,7 +50,7 @@ class testTabooCells(unittest.TestCase):
 
     def test_horizontalLine(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/horizontalLine.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/horizontalLine.txt")
         expected_answer = '######\n#X   #\n######'
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -58,7 +58,7 @@ class testTabooCells(unittest.TestCase):
     
     def test_plus(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/plus.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/plus.txt")
         expected_answer = '   ###   \n   # #   \n   # #   \n#### ####\n#X     X#\n#### ####\n   #X#   \n   ###   '
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -66,7 +66,7 @@ class testTabooCells(unittest.TestCase):
 
     def test_u(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/u.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/u.txt")
         expected_answer = "#######   #######\n#XXXXX#   #X    #\n#X    #   #     #\n#X    #   #     #\n#X    #   #     #\n#X    X# #X    X#\n #X    X#X    X# \n  #XXXXXXXXXXX#  \n   ###########   "
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -75,7 +75,7 @@ class testTabooCells(unittest.TestCase):
     #actual warehouse layout problem testing, 1 from each category of easy,medium,hard,impossible
     def test_easy(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/warehouse_09.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/warehouse_09.txt")
         expected_answer = "##### \n#  X##\n#X  X#\n##X  #\n ##X #\n  ## #\n   ###"
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -83,7 +83,7 @@ class testTabooCells(unittest.TestCase):
     
     def test_medium(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/warehouse_147.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/warehouse_147.txt")
         expected_answer = "       #####\n########XXX#\n#        # #\n#X ###X    #\n##   X#XXXX#\n #    X#####\n #X # X#    \n ## # X#    \n  #XXX##    \n  #####     "
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -91,7 +91,7 @@ class testTabooCells(unittest.TestCase):
     
     def test_hard(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/warehouse_111.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/warehouse_111.txt")
         expected_answer = "######   \n#XXXX####\n#X      #\n#X      #\n######  #\n  #XX# X#\n  #X   ##\n  #X   X#\n  #X   X#\n  ##  #X#\n   #XXXX#\n   ######"
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -100,7 +100,7 @@ class testTabooCells(unittest.TestCase):
     
     def test_impossible(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/tabooCells/warehouse_5n.txt")
+        wh.load_warehouse("sokoban/testing/tabooCells/warehouse_5n.txt")
         expected_answer = " #### #### \n##XX###XX##\n#X  #X#  X#\n#X       X#\n###     ###\n #XXXXXXX# \n###########"
         actual_answer = solver.taboo_cells(wh)
         self.assertEqual(expected_answer, actual_answer, 'Expected Answer is:\n{}\nhowever the actual answer is \n{}'.format(expected_answer, actual_answer))
@@ -111,7 +111,7 @@ class testCheckElemActionSeq(unittest.TestCase):
     #test legal inputs
     def test_unknown_direction(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box.txt")
         action_seq = ['U']
         expected_answer = "Impossible"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -121,7 +121,7 @@ class testCheckElemActionSeq(unittest.TestCase):
     
     def test_no_direction(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box.txt")
         action_seq = [None]
         expected_answer = "Impossible"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -131,7 +131,7 @@ class testCheckElemActionSeq(unittest.TestCase):
     #test basic up down left right on valid sequence
     def test_legal_up(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box.txt")
         action_seq = ['Up']
         expected_answer = "#####\n# @*#\n#   #\n#   #\n#####"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -140,7 +140,7 @@ class testCheckElemActionSeq(unittest.TestCase):
 
     def test_legal_down(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box.txt")
         action_seq = ['Down']
         expected_answer = "#####\n#  *#\n#   #\n# @ #\n#####"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -149,7 +149,7 @@ class testCheckElemActionSeq(unittest.TestCase):
 
     def test_legal_left(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box.txt")
         action_seq = ['Left']
         expected_answer = "#####\n#  *#\n#@  #\n#   #\n#####"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -158,7 +158,7 @@ class testCheckElemActionSeq(unittest.TestCase):
 
     def test_legal_right(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box.txt")
         action_seq = ['Right']
         expected_answer = "#####\n#  *#\n#  @#\n#   #\n#####"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -168,7 +168,7 @@ class testCheckElemActionSeq(unittest.TestCase):
     #test impossible moves 
     def test_walk_into_wall(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box.txt")
         action_seq = ['Left','Left']
         expected_answer = "Impossible"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -177,7 +177,7 @@ class testCheckElemActionSeq(unittest.TestCase):
 
     def test_push_2_box(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box2.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box2.txt")
         action_seq = ['Up']
         expected_answer = "Impossible"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -186,7 +186,7 @@ class testCheckElemActionSeq(unittest.TestCase):
 
     def test_push_box_into_wall(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box.txt")
         action_seq = ['Right','Up']
         expected_answer = "Impossible"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -196,7 +196,7 @@ class testCheckElemActionSeq(unittest.TestCase):
     #check if pushing box into taboo cell is valid
     def test_push_box_into_taboo(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/box2.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/box2.txt")
         action_seq = ['Right','Up','Left','Left']
         expected_answer = "#######\n#     #\n#  $ .#\n#$@  .#\n#     #\n#######"
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
@@ -206,7 +206,7 @@ class testCheckElemActionSeq(unittest.TestCase):
     #multi step solutions
     def test_warehouse(self):
         wh = Warehouse()
-        wh.load_warehouse("./testing/checkElemActionSeq/warehouse_01.txt")
+        wh.load_warehouse("sokoban/testing/checkElemActionSeq/warehouse_01.txt")
         action_seq = ['Right', 'Right','Down']
         expected_answer = '####  \n# .#  \n#  ###\n#*   #\n#  $@#\n#  ###\n####  '
         actual_answer = solver.check_elem_action_seq(wh, action_seq)
