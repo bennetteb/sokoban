@@ -41,17 +41,36 @@ def my_team():
     of triplet of the form (student_number, first_name, last_name)
     
     '''
-    return [(11274573, Oscar, Burrell),(10480820, Horea, Pocol), (10795766, 'Bennette', 'Benoy')]
-#    return [ (1234567, 'Ada', 'Lovelace'), (1234568, 'Grace', 'Hopper'), (1234569, 'Eva', 'Tardos') ]
+    return [(11274573, 'Oscar', 'Burrell'),(10480820,'Horea', 'Pocol'), (10795766, 'Bennette', 'Benoy')]
     
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-def compute_taboo(warehouse):
+
+
+
+def find_taboo_cells(warehouse):
+    '''
+    Find the taboo cells. A taboo cell is one where placing a box would make 
+    the puzzle unsolvable
+
+    Applies 2 rules:
+    
+    Rule 1:
+    non-target corcer cells are taboo.
+
+    Rule 2:
+    cells between two taboo corners are are taboo if they all hug the same wall
+    and none are target cells.
+    
+    @param warehouse: A Warehouse object
+    @return: a set of (x,y) tuples representing taboo cells
+    '''
     walls = set(warehouse.walls)
     targets = set(warehouse.targets)
 
-    # search from inside
+    # use dfs to find cells the worker can reach from its initial position
+    # do this to ignore cells outside the warehouse which are unreachable
     inside = set()
     cells_to_search = [warehouse.worker]
     while cells_to_search:
@@ -71,6 +90,7 @@ def compute_taboo(warehouse):
         horiz = (x-1, y) in walls or (x+1, y) in walls
         return vert and horiz
 
+    # Rule 1
     # non-target corners are taboo
     taboo = set()
     for (x, y) in inside:
@@ -79,8 +99,11 @@ def compute_taboo(warehouse):
         if is_corner(x, y):
             taboo.add((x, y))
 
-    # taboo if none of cells between two taboo corners is a target and every cell hugs the same wall
+    # Rule 2
+    # taboo if none of cells between two taboo corners is a target and every
+    # cell hugs the same wall
 
+    # get bounding box
     max_x = max(wall[0] for wall in walls)
     max_y = max(wall[1] for wall in walls)
 
@@ -173,7 +196,7 @@ def taboo_cells(warehouse):
        The returned string should NOT have marks for the worker, the targets,
        and the boxes.  
     '''
-    taboo = compute_taboo(warehouse)
+    taboo = find_taboo_cells(warehouse)
     walls = set(warehouse.walls)
     
     max_x = max(wall[0] for wall in walls)
@@ -221,65 +244,84 @@ class SokobanPuzzle(search.Problem):
 
     
     def __init__(self, warehouse):
+        '''
+        Set up the search problem from a Warehouse object
+
+        @param warehouse: a Warehouse object
+        '''
         self.walls = set(warehouse.walls)
         self.targets = set(warehouse.targets)
         self.weights = tuple(warehouse.weights)
 
-        # compute taboo cells once to prune search
-        self.taboo = compute_taboo(warehouse)
+        # compute taboo cells to prune search
+        self.taboo = find_taboo_cells(warehouse)
 
         self.initial = (warehouse.worker, tuple(warehouse.boxes))
 
     def actions(self, state):
+        '''
+        Returns the list of legal actions from the given state.
+
+        @param state: a (worker, boxes) tuple        
+        @return: list of action strings "Up", "Down", "Left", and "Right"
+        '''
 
         worker, boxes = state
-        x, y = worker
+        pos_x, pos_y = worker
         box_set = set(boxes)
-        L = []  # list of legal actions
+        legal_moves = []  # list of legal actions
 
         # up
-        if (x, y-1) not in self.walls:
-            if (x, y-1) in box_set:
-                # if box is pushed
-                if (x, y-2) not in self.walls and (x, y-2) not in box_set and (x, y-2) not in self.taboo:
-                    L.append('Up')
+        if (pos_x, pos_y-1) not in self.walls:
+            if (pos_x, pos_y-1) in box_set:
+                # if box is pushed, check the cell above the box
+                if (pos_x, pos_y-2) not in self.walls and (pos_x, pos_y-2) not in box_set and (pos_x, pos_y-2) not in self.taboo:
+                    legal_moves.append('Up')
             else:
-                L.append('Up')
+                legal_moves.append('Up')
 
         # down
-        if (x, y+1) not in self.walls:
-            if (x, y+1) in box_set:
-                # if box is pushed
-                if (x, y+2) not in self.walls and (x, y+2) not in box_set and (x, y+2) not in self.taboo:
-                    L.append('Down')
+        if (pos_x, pos_y+1) not in self.walls:
+            if (pos_x, pos_y+1) in box_set:
+                # if box is pushed, check the cell below the box
+                if (pos_x, pos_y+2) not in self.walls and (pos_x, pos_y+2) not in box_set and (pos_x, pos_y+2) not in self.taboo:
+                    legal_moves.append('Down')
             else:
-                L.append('Down')
+                legal_moves.append('Down')
 
         # left
-        if (x-1, y) not in self.walls:
-            if (x-1, y) in box_set:
-                # if box is pushed
-                if (x-2, y) not in self.walls and (x-2, y) not in box_set and (x-2, y) not in self.taboo:
-                    L.append('Left')
+        if (pos_x-1, pos_y) not in self.walls:
+            if (pos_x-1, pos_y) in box_set:
+                # if box is pushed, check the cell left of the box
+                if (pos_x-2, pos_y) not in self.walls and (pos_x-2, pos_y) not in box_set and (pos_x-2, pos_y) not in self.taboo:
+                    legal_moves.append('Left')
             else:
-                L.append('Left')
+                legal_moves.append('Left')
 
         # right
-        if (x+1, y) not in self.walls:
-            if (x+1, y) in box_set:
-                # if box is pushed
-                if (x+2, y) not in self.walls and (x+2, y) not in box_set and (x+2, y) not in self.taboo:
-                    L.append('Right')
+        if (pos_x+1, pos_y) not in self.walls:
+            if (pos_x+1, pos_y) in box_set:
+                # if box is pushed, check the cell right of the box
+                if (pos_x+2, pos_y) not in self.walls and (pos_x+2, pos_y) not in box_set and (pos_x+2, pos_y) not in self.taboo:
+                    legal_moves.append('Right')
             else:
-                L.append('Right')
+                legal_moves.append('Right')
 
-        return L
+        return legal_moves
     
     def result(self, state, action):
+        '''
+        Return the state that results from executing the given action.
+
+        @param state: a (worker, boxes) tuple
+        @param action: "Up", "Down", "Left" or "Right"
+        @return: a new (worker, boxes) tuple with the resulting state
+        '''
+
         worker, boxes = state
         x, y = worker
 
-        # work out the offset for this action
+        # convert action to direction offset
         if action == 'Up':
             dx, dy = 0, -1
         elif action == 'Down':
@@ -291,7 +333,7 @@ class SokobanPuzzle(search.Problem):
 
         new_worker = (x + dx, y + dy)
 
-        # check if box 
+        # check if new cell has box, if so push box in same direction
         new_boxes = list(boxes) 
         for i in range(len(new_boxes)):
             if new_boxes[i] == new_worker:
@@ -303,10 +345,25 @@ class SokobanPuzzle(search.Problem):
     
     
     def goal_test(self, state):
+        '''
+        Returns True if every box is on a target cell
+        
+        @param state: a (worker, boxes) tuple
+        @return: a boolean if goal is achieved
+        '''
         worker, boxes = state
         return set(boxes) == self.targets
     
     def path_cost(self, c, state1, action, state2):
+        '''
+        Return the cost of reaching state2 from state1 from given action
+
+        @param c: cost accumulated to reach state1
+        @param state1: the state before the action
+        @param action: the action taken
+        @param state2: the state after the action
+        @return: total path cost to reach state2
+        '''
 
         boxes1 = state1[1]
         boxes2 = state2[1]
@@ -319,6 +376,17 @@ class SokobanPuzzle(search.Problem):
         return c + 1
     
     def h(self, n):
+        '''
+        Admissible heuristic estimating the remaining cost to a goal state.
+        
+        For each off target box with weight w, the minimum manhatten distance to any target cell
+        multiplied by (1+w). 
+        
+        The manhatten distance from the worker to the nearest off taget box
+        
+        @param n: a node
+        @return: the lower bound estimate of remaining cost
+        '''
 
         worker, boxes = n.state
         total = 0
@@ -326,7 +394,8 @@ class SokobanPuzzle(search.Problem):
         # build a list of targets
         target_list = list(self.targets)
 
-        # accumulate min weighted distance for each off-target box
+        # afor each box not yet on a target, add the weighted manhattan distance
+        # to its nearest target
         for i in range(len(boxes)):
             bx, by = boxes[i]
             if (bx, by) in self.targets:
@@ -339,7 +408,7 @@ class SokobanPuzzle(search.Problem):
                     best = d
             total += best * (1 + w)
 
-        # add worker to nearest off-target box
+        # add worker to nearest off target box manhatten distance
         # -1 as first step is the already counted push
         worker_extra = None
         for i in range(len(boxes)):
@@ -379,8 +448,6 @@ def check_elem_action_seq(warehouse, action_seq):
                string returned by the method  Warehouse.__str__()
     '''
     
-    ##         "INSERT YOUR CODE HERE"
-    
     walls = set(warehouse.walls)
     worker = warehouse.worker
     boxes = list(warehouse.boxes)
@@ -403,17 +470,18 @@ def check_elem_action_seq(warehouse, action_seq):
         # walking into a wall is illegal
         if new_worker in walls:
             return 'Impossible'
-        # pushing a box
+        # if there is a box in front, attempt to push it
         if new_worker in boxes:
             bx, by = new_worker
             new_box = (bx + dx, by + dy)
             # pushing into a wall or into another box is illegal
             if new_box in walls or new_box in boxes:
                 return 'Impossible'
-            idx = boxes.index(new_worker)
-            boxes[idx] = new_box
+            i = boxes.index(new_worker)
+            boxes[i] = new_box
         worker = new_worker
 
+    #remake the warehouse with updates positions and return its string
     new_wh = warehouse.copy(worker=worker, boxes=boxes)
     return new_wh.__str__()
 
